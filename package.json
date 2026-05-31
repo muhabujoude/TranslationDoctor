@@ -1,0 +1,113 @@
+{
+  "name": "translation-doctor",
+  "displayName": "Translation Doctor",
+  "description": "Scans source code for untranslated text and missing translation keys.",
+  "version": "0.0.14",
+  "publisher": "MohammadAbujoudeh",
+  "icon": "media/icon.png",
+  "keywords": [
+    "i18n",
+    "l10n",
+    "translation",
+    "localization",
+    "internationalization"
+  ],
+  "galleryBanner": {
+    "color": "#111827",
+    "theme": "dark"
+  },
+  "license": "MIT",
+  "engines": {
+    "vscode": "^1.90.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [
+    "onCommand:translationDoctor.scan",
+    "onCommand:translationDoctor.configure",
+    "onCommand:translationDoctor.openReport"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "translationDoctor.scan",
+        "title": "Translation Doctor: Scan Workspace"
+      },
+      {
+        "command": "translationDoctor.configure",
+        "title": "Translation Doctor: Configure"
+      },
+      {
+        "command": "translationDoctor.openReport",
+        "title": "Translation Doctor: Open Markdown Report"
+      }
+    ],
+    "configuration": {
+      "title": "Translation Doctor",
+      "properties": {
+        "translationDoctor.languages": {
+          "type": "array",
+          "default": [
+            "en"
+          ],
+          "items": {
+            "type": "string"
+          },
+          "description": "Languages to validate, e.g. ['en', 'ar']."
+        },
+        "translationDoctor.translationRootDir": {
+          "type": "string",
+          "default": "i18n",
+          "description": "Root folder for per-language translation files. When set, scanner uses <root>/{lang}/**/*.json."
+        },
+        "translationDoctor.translationFilePattern": {
+          "type": "string",
+          "default": "src/locales/{lang}.json",
+          "description": "Glob pattern to locate translation files. Use {lang} placeholder."
+        },
+        "translationDoctor.sourceIncludeGlob": {
+          "type": "string",
+          "default": "**/*.{ts,tsx,js,jsx,vue,svelte}",
+          "description": "Source files to scan for text and translation usage."
+        },
+        "translationDoctor.sourceExcludeGlob": {
+          "type": "string",
+          "default": "**/{node_modules,dist,build,.git,out,coverage}/**",
+          "description": "Files/folders to exclude from scanning."
+        },
+        "translationDoctor.translationFunctions": {
+          "type": "array",
+          "default": [
+            "t",
+            "i18n.t",
+            "translate"
+          ],
+          "items": {
+            "type": "string"
+          },
+          "description": "Function names considered translation wrappers."
+        },
+        "translationDoctor.minLiteralLength": {
+          "type": "number",
+          "default": 3,
+          "minimum": 1,
+          "description": "Minimum length for a string literal to be considered potential user-facing text."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "build": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "pretest": "npm run compile"
+  },
+  "devDependencies": {
+    "@types/node": "^20.14.12",
+    "@types/vscode": "^1.90.0",
+    "@vscode/vsce": "^3.9.1",
+    "typescript": "^5.6.2"
+  }
+}
